@@ -58,6 +58,11 @@ install -Dpm 0755 %{_builddir}/%{name}-%{version}/%{_binaryname} %{buildroot}%{_
 
 
 %changelog
+* Wed Nov 25 2026 Binary package builder <builder@famillegratton.net> 3.2.1-1
+- version-bump.sh now allows goversion and defaultreleasenumber changes
+- Merge branch 'actions' into develop
+- chore: update changelog for 3.2.0-1
+
 * Wed Nov 11 2026 Binary package builder <builder@famillegratton.net> 3.2.0-1
 - fix: ensure that the docker socket is reachable
 - Version bump
