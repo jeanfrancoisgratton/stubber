@@ -9,10 +9,13 @@ import (
 	"os"
 	"path/filepath"
 
+	"stubber/helpers"
+
 	cerr "github.com/jeanfrancoisgratton/customError/v3"
 	hftx "github.com/jeanfrancoisgratton/helperFunctions/v5/terminalfx"
-	"stubber/helpers"
 )
+
+// The actual asset (directories + files) generation actually starts here
 
 func CreateStub(softname string) *cerr.CustomError {
 	//var err error
@@ -48,6 +51,17 @@ func CreateStub(softname string) *cerr.CustomError {
 
 	fmt.Printf("Creating stub for software %s in %s\n", hftx.Green(softname), hftx.Green(helpers.RootDir))
 
+	// The __staging directory is a helper directory, not really needed by anyone.
+	// In my own, personal, workflow, usually when I complete the CI/CD flow I want to create a release on both
+	// of my Forgejo server, and GitHub; for this I need copies of the binary packages to be uploaded,
+	// so I do this from a non-essential directory, __staging/
+	// This snippet, here will create it only if a packaging flag (-a, -d, -r) is set
+
+	if helpers.AlpineStub || helpers.DebianStub || helpers.RedHatStub {
+		if err = os.Mkdir("__staging", os.FileMode(0755)); err != nil {
+			return &cerr.CustomError{Title: "Unable to create the staging dir", Message: err.Error()}
+		}
+	}
 	// Alpine ( -a )
 	if helpers.AlpineStub {
 		if err = os.MkdirAll(filepath.Join(helpers.RootDir, "__alpine"), os.FileMode(0755)); err == nil {

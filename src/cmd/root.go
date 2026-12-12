@@ -85,6 +85,14 @@ choose one with -c CONNECTION.`,
 			fmt.Println("-c (--connection) is only used with -G (--git)")
 			os.Exit(1)
 		}
+		if cmd.Flags().Changed("ssh") && !helpers.CreateGitRepo {
+			fmt.Println("-S (--ssh) is only used with -G (--git)")
+			os.Exit(1)
+		}
+		if cmd.Flags().Changed("ssh") && helpers.SSHOrigin == "" {
+			fmt.Println("-S (--ssh) needs a URL: ssh://[USER@]HOST[:PORT]/PATH")
+			os.Exit(1)
+		}
 		// With -G, everything that can be checked without side effects is checked before scaffolding anything
 		var repoPlan *git.RepoPlan
 		if helpers.CreateGitRepo {
@@ -258,6 +266,7 @@ func init() {
 	createCmd.PersistentFlags().StringVarP(&helpers.Manufacturer, "manufacturer", "m", helpers.Manufacturer, "Windows .msi Manufacturer/Publisher field.")
 	createCmd.Flags().BoolVarP(&helpers.CreateGitRepo, "git", "G", false, "Create the --url repository (private) on its forge, then push the scaffolded code on the develop branch.")
 	createCmd.Flags().StringVarP(&helpers.ConnectionName, "connection", "c", "", "Connection to use with -G (needed only when several connections point to the --url server).")
+	createCmd.Flags().StringVarP(&helpers.SSHOrigin, "ssh", "S", "", "With -G, once the code is pushed, replace the origin remote with this SSH URL: ssh://[USER@]HOST[:PORT]/PATH (syntax checked, never contacted).")
 
 	_ = createCmd.MarkPersistentFlagRequired("url")
 	// These must be supplied explicitly on `create` (they seed the manifest)
