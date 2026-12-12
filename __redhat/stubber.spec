@@ -58,6 +58,12 @@ install -Dpm 0755 %{_builddir}/%{name}-%{version}/%{_binaryname} %{buildroot}%{_
 
 
 %changelog
+* Sat Dec 12 2026 Binary package builder <builder@famillegratton.net> 3.3.0-1
+- Merge branch 'develop'
+- Merge branch 'feature/v3' into develop
+- feature: added support for an ssh-based git remote; see CHANGELOG
+- chore: update changelog for 3.2.1-1
+
 * Wed Nov 25 2026 Binary package builder <builder@famillegratton.net> 3.2.1-1
 - version-bump.sh now allows goversion and defaultreleasenumber changes
 - Merge branch 'actions' into develop
