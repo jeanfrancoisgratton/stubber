@@ -58,6 +58,11 @@ func PrepareRepo(softname string) (*RepoPlan, *cerr.CustomError) {
 	if ce = checkLocalPrerequisites(p.dir); ce != nil {
 		return nil, ce
 	}
+	if helpers.SSHOrigin != "" {
+		if ce = checkSSHURL(helpers.SSHOrigin); ce != nil {
+			return nil, ce
+		}
+	}
 
 	// Contacting the forge validates the credentials (and on Forgejo, the server version)
 	if p.client, ce = connect(ctx, p.conn); ce != nil {
@@ -114,6 +119,17 @@ func (p *RepoPlan) Create() *cerr.CustomError {
 
 	if !helpers.Quiet {
 		fmt.Printf("%s pushed to %s, branch %s\n", hftx.EnabledSign("Scaffolded code"), hftx.Brown(remoteURL), hftx.Green(initialBranch))
+	}
+
+	// -S: origin goes from the https URL (used for the push) to the URL we were given
+	if helpers.SSHOrigin != "" {
+		if ce := replaceOrigin(p.dir, helpers.SSHOrigin); ce != nil {
+			ce.Message += fmt.Sprintf("\nThe code is pushed to %s; origin was not switched to %s", remoteURL, helpers.SSHOrigin)
+			return ce
+		}
+		if !helpers.Quiet {
+			fmt.Printf("%s %s now is %s\n", hftx.EnabledSign("Remote"), hftx.Brown("origin"), hftx.Green(helpers.SSHOrigin))
+		}
 	}
 	return nil
 }

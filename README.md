@@ -188,6 +188,7 @@ Git flags, `create` only:
 |------|-----------|---------|-------------|
 | `--git` | `-G` | `false` | Once the files are generated, create the `-u` repository (private) on its forge, then commit and push the scaffolded code on `develop`. See [Git repository creation](#git-repository-creation--g). |
 | `--connection` | `-c` | *(inferred from `-u`)* | Connection to use with `-G`; mandatory only when several connections point to the `-u` server. See [Connections](#connections-stubber-conn). |
+| `--ssh` | `-S` | *(unset)* | With `-G`, once the code is pushed, replace the `origin` remote with this SSH URL, `ssh://[USER@]HOST[:PORT]/PATH`. The syntax is checked before anything is created; the server is never contacted. See [Git repository creation](#git-repository-creation--g). |
 
 ### `refresh` flags
 
@@ -330,6 +331,19 @@ stubber refresh -k -g 1.27.3 -p ./mytool
    everything is committed (*Initial commit: project scaffolded by stubber*),
    `origin` is set to the new repository, and `develop` is pushed. `develop`
    becomes the repository's default branch.
+6. With `-S`, `origin` is then **replaced** by the URL you gave
+   (ex: `-S ssh://git@git.example.net:2222/me/mytool.git`): an existing
+   `origin` is removed, whatever it pointed to, and created again with that
+   URL. The push itself still goes over https, with the connection's
+   credentials. The URL is only checked for syntax (`ssh://`, a host, a path,
+   no password), and before anything is created; stubber never connects to it,
+   as the person scaffolding the project may not have access to that server. No
+   `git` binary is involved: the remote is edited by `gitoperationslib`. Without
+   `-S`, `origin` stays on the https URL.
+
+   Removing a remote also removes its remote-tracking refs and the upstream of
+   the branches that tracked it, so `develop` has no upstream afterwards: the
+   first `git push -u origin develop` sets it again.
 
 Before **anything** is written — locally or on the forge — stubber checks
 everything it can without side effects:

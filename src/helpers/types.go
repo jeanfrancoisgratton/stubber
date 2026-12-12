@@ -10,7 +10,7 @@ import "time"
 // Command-line flags
 var RootDir string
 var AlpineStub, DebianStub, RedHatStub, SkeletonStub, WindowsStub bool
-var GoVersion = "1.27.3"
+var GoVersion = "1.27.5"
 var Arch string
 var VersionNumber string
 var ReleaseNumber string
@@ -28,6 +28,9 @@ var CreateGitRepo = false
 
 // The connection to use with -G, from -c/--connection; empty means the one whose server hosts --url
 var ConnectionName = ""
+
+// With -G, the SSH URL origin is replaced with once the code is pushed, from -S/--ssh; empty means origin is left alone
+var SSHOrigin = ""
 
 // ReleaseDateISO is ReleaseDate in the ISO 8601 form Keep a Changelog requires,
 // used by the skeleton's docs/CHANGELOG.md.
