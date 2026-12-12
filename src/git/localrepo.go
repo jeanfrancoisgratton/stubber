@@ -10,13 +10,16 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"net/url"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"stubber/conn_cfg"
 
 	cerr "github.com/jeanfrancoisgratton/customError/v3"
+	"github.com/jeanfrancoisgratton/gitoperationslib/local"
 )
 
 // Checked before anything gets created on the forge: we need the git binary, and a directory that is not already a repo
@@ -96,4 +99,58 @@ func gitCredentials(ac conn_cfg.ActiveConnection) (user, secret string) {
 		}
 		return "oauth2", ac.Token
 	}
+}
+
+// Syntax check of the -S URL, done before anything gets created: ssh://[USER@]HOST[:PORT]/PATH
+// Never contacts the server, on purpose: whoever scaffolds the project may not have (or be allowed) access to it
+func checkSSHURL(raw string) *cerr.CustomError {
+	bad := func(why string) *cerr.CustomError {
+		return &cerr.CustomError{Title: "Invalid -S (--ssh) URL",
+			Message: fmt.Sprintf("%q: %s; expected ssh://[USER@]HOST[:PORT]/PATH", raw, why)}
+	}
+	if raw != strings.TrimSpace(raw) || strings.ContainsAny(raw, " \t\r\n") {
+		return bad("it contains whitespace")
+	}
+	u, err := url.Parse(raw)
+	switch {
+	case err != nil:
+		return bad(err.Error())
+	case u.Scheme != "ssh":
+		return bad("the scheme must be ssh://")
+	case u.Hostname() == "":
+		return bad("no host")
+	case strings.Trim(u.Path, "/") == "":
+		return bad("no repository path")
+	case u.RawQuery != "" || u.Fragment != "" || strings.ContainsAny(raw, "?#"):
+		return bad("no query or fragment allowed")
+	}
+	if _, hasPwd := u.User.Password(); hasPwd {
+		return bad("no password in the URL: it would be written in .git/config")
+	}
+	if port := u.Port(); port != "" {
+		if n, err := strconv.Atoi(port); err != nil || n < 1 || n > 65535 {
+			return bad("invalid port")
+		}
+	}
+	return nil
+}
+
+// Replaces the origin remote with sshURL, once the push (done over https, with the connection's token) is over
+// If there is an origin, it is removed, then created again: this is by design, whatever it pointed to
+// Done through gitoperationslib/local: no git binary involved
+// Note that removing a remote also removes its remote-tracking refs and the upstream of the branches that tracked it
+func replaceOrigin(dir, sshURL string) *cerr.CustomError {
+	r, err := local.Open(dir)
+	if err != nil {
+		return &cerr.CustomError{Title: "Unable to open the new repository", Message: err.Error()}
+	}
+	defer r.Close()
+	if err = r.RemoveRemote("origin"); err != nil && !errors.Is(err, local.ErrNoSuchRemote) {
+		return &cerr.CustomError{Title: "Unable to remove the origin remote", Message: err.Error()}
+	}
+	if err = r.AddRemote("origin", sshURL); err != nil {
+		return &cerr.CustomError{Title: "Unable to create the origin remote",
+			Message: fmt.Sprintf("%s\nThe origin remote may be missing; create it with: git remote add origin %s", err, sshURL)}
+	}
+	return nil
 }

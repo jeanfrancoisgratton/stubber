@@ -1,8 +1,8 @@
 {
   "softwarename": "stubber",
   "binaryname": "stubber",
-  "goversion": "1.27.4",
-  "versionnumber": "3.2.1",
+  "goversion": "1.27.5",
+  "versionnumber": "3.3.0",
   "defaultreleasenumber": "1",
   "description": "GO project scaffolding tool",
   "maintainer": "J.F.Gratton <jean-francois@famillegratton.net>",

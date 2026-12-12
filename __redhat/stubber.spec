@@ -2,7 +2,7 @@
 %define _build_id_links none
 %define _name stubber
 %define _prefix /opt
-%define _version 3.2.1
+%define _version 3.3.0
 %define _rel 1
 %define _arch x86_64
 %define _binaryname stubber
@@ -58,6 +58,11 @@ install -Dpm 0755 %{_builddir}/%{name}-%{version}/%{_binaryname} %{buildroot}%{_
 
 
 %changelog
+* Wed Nov 25 2026 Binary package builder <builder@famillegratton.net> 3.2.1-1
+- version-bump.sh now allows goversion and defaultreleasenumber changes
+- Merge branch 'actions' into develop
+- chore: update changelog for 3.2.0-1
+
 * Wed Nov 11 2026 Binary package builder <builder@famillegratton.net> 3.2.0-1
 - fix: ensure that the docker socket is reachable
 - Version bump

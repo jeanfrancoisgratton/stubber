@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 since 2.4.0. Version headings are plain text (no compare links), as entries may be
 written before anything is published.
 
+## Unreleased
+
+
+## 3.3.0 - 2026.12.12
+
+### Changed
+
+- Requires `gitoperationslib` v1.11.0 or later (`local.Repo.RemoveRemote` and `AddRemote`)
+- GO version bump, build dependencies updates
+- Default Go version set to v1.27.5
+
+### Added
+
+- helper directory `__staging` gets created if any of the `-a`, `-d`, `-r` flag is set
+- `-S`/`--ssh` (with `-G`): once the code is pushed, the `origin` remote is replaced with the given
+    `ssh://[USER@]HOST[:PORT]/PATH` URL: an existing `origin` is removed, then created again. The URL is only checked
+    for syntax, before anything is created, and never contacted. No `git` binary is involved: the remote is edited
+    through `gitoperationslib/local`. Without `-S`, nothing changes: `origin` stays on https
+- Because the remote is removed, `develop` has no upstream after `-S`: `git push -u origin develop` sets it again
+
+
 
 ## 3.2.1 - 2026.11.25
 
