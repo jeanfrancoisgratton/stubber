@@ -8,8 +8,9 @@ package cmd
 import (
 	"fmt"
 
-	"github.com/spf13/cobra"
 	"stubber/assets"
+
+	"github.com/spf13/cobra"
 )
 
 var assetsCmd = &cobra.Command{

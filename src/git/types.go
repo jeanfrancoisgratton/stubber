@@ -8,6 +8,7 @@ package git
 import "time"
 
 // Fast-fail: protects the connect / TLS handshake / response headers waits
+
 var FastFailTimeout = 30 * time.Second
 
 const userAgent = "stubber"

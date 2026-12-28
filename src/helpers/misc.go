@@ -10,6 +10,7 @@ import (
 
 // This is a quick-and-dirty way to extract the Major + Minor number of a version string
 // Thus, 1.20.3 would return 1.20, 1.33 would return 1.33, 1.2.3.4 would return 1.2
+
 func ExtractMajorMinorVersionString(versionNum string) string {
 	var extractedStr string
 	p := strings.SplitN(versionNum, ".", 3)

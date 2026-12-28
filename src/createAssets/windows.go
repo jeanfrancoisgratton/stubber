@@ -11,9 +11,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	cerr "github.com/jeanfrancoisgratton/customError/v3"
-	hftx "github.com/jeanfrancoisgratton/helperFunctions/v5/terminalfx"
 	"stubber/assets"
+
+	cerr "github.com/jeanfrancoisgratton/customError/v3"
+	hftx "github.com/jeanfrancoisgratton/helperFunctions/v6/terminalfx"
 )
 
 // newGUID returns a random RFC 4122 version 4 UUID, formatted the way WiX

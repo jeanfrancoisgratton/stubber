@@ -17,7 +17,7 @@ import (
 	"unicode/utf8"
 
 	cerr "github.com/jeanfrancoisgratton/customError/v3"
-	hf "github.com/jeanfrancoisgratton/helperFunctions/v5"
+	hfc "github.com/jeanfrancoisgratton/helperFunctions/v6/crypto"
 )
 
 func connectionsFilePath() string {
@@ -41,7 +41,7 @@ func safeDecodeString(s string) string {
 				decoded = s
 			}
 		}()
-		decoded = hf.DecodeString(s, "")
+		decoded, _ = hfc.DecryptString(s, "")
 	}()
 
 	if !utf8.ValidString(decoded) {
@@ -59,7 +59,8 @@ func encodeString(s string) string {
 	if s == "" {
 		return ""
 	}
-	return hf.EncodeString(s, "")
+	estr, _ := hfc.EncryptString(s, "")
+	return estr
 }
 
 // Load the JSON connections file in the user's config directory, and store it into a data type (struct)

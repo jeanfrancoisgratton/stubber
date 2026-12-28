@@ -10,8 +10,9 @@ import (
 	"strings"
 
 	cerr "github.com/jeanfrancoisgratton/customError/v3"
-	hf "github.com/jeanfrancoisgratton/helperFunctions/v5"
-	hftx "github.com/jeanfrancoisgratton/helperFunctions/v5/terminalfx"
+	hf "github.com/jeanfrancoisgratton/helperFunctions/v6"
+	hfp "github.com/jeanfrancoisgratton/helperFunctions/v6/password"
+	hftx "github.com/jeanfrancoisgratton/helperFunctions/v6/terminalfx"
 )
 
 // A connection needs a known server type, a URL, and some way to authenticate: a token, or a username/password pair
@@ -49,9 +50,9 @@ func AddConnection(name string) *cerr.CustomError {
 		return err
 	}
 	c.URL = hf.GetStringValFromPrompt("Enter the server URL (ex: https://myserver:myport): ")
-	c.Token = hf.GetPassword("Enter your API token (leave empty if none): ", DebugMode)
+	c.Token, _ = hfp.GetPassword("Enter your API token (leave empty if none): ", DebugMode)
 	c.Username = hf.GetStringValFromPrompt("Enter your username: ")
-	c.Password = hf.GetPassword("Enter your password: ", DebugMode)
+	c.Password, _ = hfp.GetPassword("Enter your password: ", DebugMode)
 
 	if err = c.Validate(); err != nil {
 		return err

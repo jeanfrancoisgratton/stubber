@@ -15,10 +15,11 @@ import (
 
 	cerr "github.com/jeanfrancoisgratton/customError/v3"
 	gol "github.com/jeanfrancoisgratton/gitoperationslib"
-	hftx "github.com/jeanfrancoisgratton/helperFunctions/v5/terminalfx"
+	hftx "github.com/jeanfrancoisgratton/helperFunctions/v6/terminalfx"
 )
 
 // Everything needed to create the repository, gathered and checked by PrepareRepo() before the project is scaffolded
+
 type RepoPlan struct {
 	connName    string
 	conn        conn_cfg.ActiveConnection

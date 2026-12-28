@@ -15,6 +15,7 @@ import (
 
 // Fetches the named connection, and decides how to use it
 // The token always takes precedence over the username/password pair
+
 func ResolveConnection(name string) (ActiveConnection, *cerr.CustomError) {
 	// GetConnection() already handles the "unknown connection" and "invalid connection" cases
 	c, err := GetConnection(name)

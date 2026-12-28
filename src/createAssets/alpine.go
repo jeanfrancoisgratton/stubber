@@ -10,10 +10,11 @@ import (
 	"os"
 	"path/filepath"
 
-	cerr "github.com/jeanfrancoisgratton/customError/v3"
-	hftx "github.com/jeanfrancoisgratton/helperFunctions/v5/terminalfx"
 	"stubber/assets"
 	"stubber/helpers"
+
+	cerr "github.com/jeanfrancoisgratton/customError/v3"
+	hftx "github.com/jeanfrancoisgratton/helperFunctions/v6/terminalfx"
 )
 
 func stubAlpine(softwarename string) *cerr.CustomError {
