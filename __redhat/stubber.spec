@@ -58,6 +58,11 @@ install -Dpm 0755 %{_builddir}/%{name}-%{version}/%{_binaryname} %{buildroot}%{_
 
 
 %changelog
+* Mon Dec 28 2026 Binary package builder <builder@famillegratton.net> 3.4.0-1
+- migration: helperFunctions/v5 -> v6
+- Merge branch 'main' into develop
+- chore: update changelog for 3.3.0-1
+
 * Sat Dec 12 2026 Binary package builder <builder@famillegratton.net> 3.3.0-1
 - Merge branch 'develop'
 - Merge branch 'feature/v3' into develop
