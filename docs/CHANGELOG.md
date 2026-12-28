@@ -9,6 +9,13 @@ written before anything is published.
 
 ## Unreleased
 
+## 3.4.0 - 2026.12.28
+
+### Changed
+
+- Migrated from helperFunctions/v5 to helperFunctions/v6
+
+
 
 ## 3.3.0 - 2026.12.12
 
